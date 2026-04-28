@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.75rem;
+
+    /* Landing theme */
+    --landing-bg: 222 47% 6%;
+    --landing-fg: 210 40% 98%;
+    --landing-accent: 250 90% 65%;
+
+    /* Vibathon (tech) theme */
+    --vib-bg: 230 50% 5%;
+    --vib-surface: 232 40% 10%;
+    --vib-fg: 210 40% 98%;
+    --vib-muted: 220 20% 65%;
+    --vib-blue: 217 95% 60%;
+    --vib-purple: 265 90% 65%;
+    --vib-cyan: 190 95% 55%;
+    --vib-border: 240 30% 20%;
+    --gradient-vib: linear-gradient(135deg, hsl(var(--vib-blue)), hsl(var(--vib-purple)));
+    --gradient-vib-soft: linear-gradient(135deg, hsl(var(--vib-blue) / 0.15), hsl(var(--vib-purple) / 0.15));
+    --shadow-vib-glow: 0 10px 40px -10px hsl(var(--vib-purple) / 0.6);
+    --shadow-vib-card: 0 8px 30px -8px hsl(var(--vib-blue) / 0.35);
+
+    /* HerVision (non-tech) pastel pink + maroon */
+    --her-bg: 350 60% 97%;
+    --her-surface: 350 70% 99%;
+    --her-fg: 350 60% 22%;
+    --her-maroon: 350 65% 30%;
+    --her-pink: 345 80% 88%;
+    --her-pink-deep: 340 75% 75%;
+    --her-pink-soft: 350 90% 95%;
+    --her-border: 340 50% 88%;
+    --gradient-her: linear-gradient(135deg, hsl(var(--her-pink)), hsl(var(--her-pink-soft)));
+    --shadow-her: 0 10px 30px -12px hsl(var(--her-maroon) / 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; font-family: 'Inter', system-ui, sans-serif; }
+  html { scroll-behavior: smooth; }
+}
+
+@layer utilities {
+  .text-gradient-vib {
+    background: var(--gradient-vib);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-vib-title {
+    background: linear-gradient(135deg, hsl(var(--vib-cyan)), hsl(var(--vib-blue)), hsl(var(--vib-purple)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 10px hsl(var(--vib-cyan) / 0.65), 0 0 20px hsl(var(--vib-purple) / 0.35);
+  }
+  .glass-vib {
+    background: hsl(var(--vib-surface) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--vib-border) / 0.6);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--vib-border) / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--vib-border) / 0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .her-serif { font-family: 'Playfair Display', Georgia, serif; }
+
+  /* Circular logo with neon outline — themed per page */
+  .logo-circle {
+    @apply rounded-full object-contain bg-transparent;
+  }
+  .logo-circle-vib {
+    @apply logo-circle p-1.5;
+    box-shadow:
+      0 0 0 2px hsl(var(--vib-cyan) / 0.7),
+      0 0 14px hsl(var(--vib-cyan) / 0.55),
+      0 0 28px hsl(var(--vib-purple) / 0.45),
+      inset 0 0 12px hsl(var(--vib-blue) / 0.25);
+  }
+  .logo-circle-landing {
+    @apply logo-circle p-1.5;
+    box-shadow:
+      0 0 0 2px hsl(var(--vib-cyan) / 0.65),
+      0 0 16px hsl(var(--vib-purple) / 0.55),
+      0 0 32px hsl(var(--vib-blue) / 0.4);
+  }
+  .logo-circle-her {
+    @apply logo-circle p-1.5;
+    box-shadow:
+      0 0 0 2px hsl(var(--her-pink-deep) / 0.85),
+      0 0 14px hsl(var(--her-pink-deep) / 0.5),
+      0 0 26px hsl(var(--her-pink) / 0.6);
+  }
+}
+
+/* Sakura petal animation for HerVision */
+@keyframes sakura-fall {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--petal-opacity, 0.35); }
+  100% { transform: translateY(110vh) translateX(var(--petal-drift, 40px)) rotate(360deg); opacity: 0; }
+}
+@keyframes sakura-sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(20px) rotate(180deg); }
+}
+.sakura-petal {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(ellipse at 30% 30%, hsl(345 90% 92%) 0%, hsl(340 75% 80%) 60%, hsl(340 70% 72%) 100%);
+  border-radius: 150% 0 150% 0;
+  opacity: var(--petal-opacity, 0.3);
+  animation: sakura-fall var(--petal-duration, 14s) linear var(--petal-delay, 0s) infinite;
+  pointer-events: none;
+  filter: blur(0.3px);
+}
+.sakura-static {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(ellipse at 30% 30%, hsl(345 90% 92%) 0%, hsl(340 75% 80%) 60%, hsl(340 70% 72%) 100%);
+  border-radius: 150% 0 150% 0;
+  opacity: 0.18;
+  pointer-events: none;
+  animation: sakura-sway 8s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--vib-purple) / 0.4); }
+  50% { box-shadow: 0 0 40px hsl(var(--vib-purple) / 0.7); }
+}
+@keyframes card-pop {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.animate-float { animation: float-slow 4s ease-in-out infinite; }
+.animate-glow { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-card-pop { animation: card-pop 0.75s ease-out both; }
+.animate-slide-in-left { animation: slide-in-left 0.8s ease-out both; }
+.animate-shimmer { background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.22), rgba(255,255,255,0.08)); background-size: 200% 100%; animation: shimmer 3s linear infinite; }
